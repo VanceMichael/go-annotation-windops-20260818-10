@@ -111,6 +111,7 @@ func TestCrewAssignmentsRejectOverlap(t *testing.T) {
 func TestPermitSubmissionRequiresCompleteManifest(t *testing.T) {
 	ctx := baseline()
 	ctx.Status = "draft"
+	check(t).allowed(EvaluatePermitCanBeSubmitted(ctx))
 	ctx.Flags["crew_complete"] = false
 	checkDenied(t, "permit_incomplete").denied(EvaluatePermitCanBeSubmitted(ctx))
 }
